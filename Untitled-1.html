@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paris Peace — Style Clone (HTML/CSS)</title>
+  <meta name="description" content="Réimplémentation style Paris Peace Forum — HTML + CSS responsive" />
+  <!-- Google Fonts Montserrat -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,600,700&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------
+       Reset & Base
+       ------------------------- */
+    :root{
+      --ppf-blue: #0b63ff;
+      --ppf-blue-dark: #003366;
+      --ppf-blue-light: #e6eefc;
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --maxw: 1200px;
+      --radius: 18px;
+      --gap: 24px;
+      --header-height: 80px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#1a2233;
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none;transition:color .2s}
+    a:hover{color:var(--ppf-blue)}
+    img{max-width:100%;height:auto;display:block}
+
+    /* -------------------------
+       Container
+       ------------------------- */
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:0 24px;
+    }
+
+    /* -------------------------
+       Topbar
+       ------------------------- */
+    .topbar{
+      background:var(--ppf-blue-dark);
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.03em;
+    }
+    .topbar .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      height:38px;
+    }
+    .topbar a{color:#fff; margin-right:16px; opacity:.85;}
+    .topbar a:hover{opacity:1;}
+    .topbar .right a{margin-right:10px}
+
+    /* -------------------------
+       Header / Nav
+       ------------------------- */
+    header.site-header{
+      background:#fff;
+      box-shadow: 0 2px 12px rgba(11,99,255,0.04);
+      position:sticky;
+      top:0;
+      z-index:40;
+      height:var(--header-height);
+      display:flex;
+      align-items:center;
+    }
+    .site-header .bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: var(--gap);
+      padding:0;
+      height:var(--header-height);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:700;
+    }
+    .brand .logo{
+      width:60px;height:60px;border-radius:50%;background:var(--ppf-blue);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:2rem;box-shadow:0 2px 12px rgba(11,99,255,0.10);
+      border:4px solid #fff;
+    }
+    .brand .brand-text{
+      display:flex;flex-direction:column;align-items:flex-start;
+    }
+    .brand .brand-title{
+      font-weight:800;font-size:1.35rem;letter-spacing:.01em;
+    }
+    .brand .tiny{font-size:13px;color:var(--muted);font-weight:400;}
+    nav.main-nav{display:flex;gap:28px;align-items:center}
+    nav.main-nav a{font-size:16px;color:#1a2233;padding:6px 0;font-weight:600;letter-spacing:.01em;}
+    nav.main-nav a.active, nav.main-nav a:hover{color:var(--ppf-blue);}
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{border-radius:24px;padding:10px 28px;font-weight:700;cursor:pointer;border:1.5px solid transparent;font-family:'Montserrat',sans-serif;font-size:16px;transition:background .2s,color .2s,border .2s;}
+    .btn.primary{background:var(--ppf-blue);color:#fff;}
+    .btn.primary:hover{background:#0047b3;}
+    .btn.ghost{background:transparent;border-color:var(--ppf-blue);color:var(--ppf-blue);}
+    .btn.ghost:hover{background:var(--ppf-blue);color:#fff;}
+
+    /* -------------------------
+       Mobile nav
+       ------------------------- */
+    .mobile-toggle{display:none;background:transparent;border:0;font-size:28px;cursor:pointer;color:var(--ppf-blue);}
+    .mobile-nav{
+      display:none;
+      background:#fff;
+      border-top:1px solid #e6edf6;
+      padding:18px 0 12px 0;
+      box-shadow:0 4px 16px rgba(11,99,255,0.04);
+    }
+    .mobile-nav a{display:block;padding:12px 24px;color:#1a2233;font-weight:600;}
+    .mobile-nav a:hover{background:var(--ppf-blue-light);color:var(--ppf-blue);}
+    .mobile-nav.open{display:block;}
+
+    /* -------------------------
+       Hero
+       ------------------------- */
+    .hero{
+      padding:80px 0 60px 0;
+      background:linear-gradient(120deg, #e6eefc 0%, #f8fafc 100%);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-grid{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:36px;
+    }
+    .hero h1{
+      font-size:2.8rem;
+      margin:0 0 18px 0;
+      line-height:1.08;
+      font-weight:800;
+      color:var(--ppf-blue-dark);
+      letter-spacing:-.01em;
+    }
+    .hero p{
+      color:var(--muted);
+      max-width:48ch;
+      margin:0 auto 22px auto;
+      font-size:1.15rem;
+    }
+    .hero .actions{display:flex;gap:18px;justify-content:center;margin-top:18px}
+    .hero .btn{font-size:18px;}
+    .hero .hero-card{
+      margin:0 auto;
+      width:340px;
+      height:340px;
+      background:linear-gradient(180deg,#f3f8ff,#fff 80%);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:2.5px solid #eaf1ff;
+      color:var(--ppf-blue);
+      font-weight:700;
+      font-size:1.2rem;
+      box-shadow:0 8px 32px rgba(11,99,255,0.08);
+      margin-top:24px;
+      letter-spacing:.02em;
+    }
+    .hero .tiny{margin-top:18px;font-size:15px;}
+
+    /* -------------------------
+       Sections
+       ------------------------- */
+    section{padding:64px 0 48px 0;background:transparent}
+    .section-title{
+      font-size:2rem;
+      font-weight:800;
+      margin:0 0 12px 0;
+      color:var(--ppf-blue-dark);
+      letter-spacing:-.01em;
+      text-align:center;
+    }
+    .muted{color:var(--muted);font-size:1.08rem;text-align:center;}
+
+    .grid{
+      display:grid;
+      gap:28px;
+    }
+
+    /* cards */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:28px 24px;
+      box-shadow:0 8px 32px rgba(11,99,255,0.07);
+      border:1.5px solid #e6eefc;
+      transition:box-shadow .2s;
+    }
+    .card:hover{box-shadow:0 12px 36px rgba(11,99,255,0.13);}
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .cards-3 .card h4{margin:0 0 10px 0;font-weight:700;font-size:1.18rem;}
+    .cards-3 .card p{margin:0;color:var(--muted);font-size:1rem;}
+
+    /* Events & Projects grid */
+    .events-grid{grid-template-columns:repeat(3,1fr)}
+    .event .date{font-size:14px;color:var(--ppf-blue);font-weight:600;}
+    .event .title{font-weight:700;margin:10px 0 8px 0;font-size:1.1rem;color:var(--ppf-blue-dark);}
+    .event .muted{font-size:1rem;}
+
+    /* News list */
+    .news-list{display:flex;flex-direction:column;gap:16px}
+    .news-item{
+      display:flex;justify-content:space-between;align-items:flex-start;
+      padding:18px 20px;
+      border-radius:var(--radius);
+      border:1.5px solid #e6eefc;
+      background:#fff;
+      box-shadow:0 4px 16px rgba(11,99,255,0.04);
+      transition:box-shadow .2s;
+    }
+    .news-item:hover{box-shadow:0 8px 32px rgba(11,99,255,0.10);}
+    .news-item .left{max-width:78%}
+    .news-item .date{font-size:14px;color:var(--ppf-blue);font-weight:600;}
+    .news-item .tiny{color:var(--ppf-blue);font-weight:600;}
+
+    /* -------------------------
+       Footer
+       ------------------------- */
+    footer.site-footer{
+      background:var(--ppf-blue-dark);
+      color:#fff;
+      padding:56px 0 24px 0;
+      margin-top:32px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:32px;
+      align-items:flex-start;
+    }
+    .footer-grid h5{
+      margin:0 0 10px 0;
+      font-weight:700;
+      font-size:1.1rem;
+      letter-spacing:.01em;
+      color:#fff;
+    }
+    .footer-grid p, .footer-grid li, .footer-grid .muted{color:#cfe1ff;}
+    .footer-grid ul{list-style:none;padding:0;margin:10px 0 0 0;}
+    .footer-grid li{margin:8px 0;}
+    .footer-grid a{color:#cfe1ff;}
+    .footer-grid a:hover{color:#fff;text-decoration:underline;}
+    .newsletter{display:flex;gap:8px;margin-top:8px}
+    .newsletter input{
+      padding:12px 16px;
+      border-radius:24px;
+      border:0;
+      min-width:0;
+      flex:1;
+      font-size:1rem;
+      font-family:'Montserrat',sans-serif;
+    }
+    .newsletter .btn{padding:10px 22px;font-size:1rem;}
+
+    /* -------------------------
+       Responsive
+       ------------------------- */
+    @media (max-width:1100px){
+      .container{padding:0 12px;}
+      .cards-3{grid-template-columns:repeat(2,1fr);}
+      .events-grid{grid-template-columns:repeat(2,1fr);}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+      .hero .hero-card{width:260px;height:260px;}
+    }
+    @media (max-width:800px){
+      .cards-3{grid-template-columns:1fr;}
+      .events-grid{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr;}
+      .hero{padding:48px 0 32px 0;}
+      .hero .hero-card{width:180px;height:180px;}
+      .section-title{font-size:1.4rem;}
+    }
+    @media (max-width:700px){
+      .topbar .row{padding:0 6px}
+      nav.main-nav{display:none}
+      .mobile-toggle{display:inline-block}
+      .mobile-nav{display:none}
+      .mobile-nav.open{display:block}
+      .site-header .bar{padding:0 0;}
+      .brand .logo{width:44px;height:44px;font-size:1.2rem;}
+      .hero h1{font-size:1.5rem;}
+      .hero .hero-card{width:120px;height:120px;}
+      .footer-grid{grid-template-columns:1fr;}
+    }
+
+    /* small visuals */
+    .tiny{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="left">
+          <a href="#" aria-label="lang">EN</a>
+          <a href="#" aria-label="lang">FR</a>
+        </div>
+        <div class="right">
+          <a href="#" aria-label="twitter" style="display:inline-flex;align-items:center;gap:4px">
+            <img src="c:\Users\USER\Pictures\téléchargement.png" alt="Twitter" style="width:18px;height:18px;vertical-align:middle;filter:invert(1);margin-right:2px;">
+            Twitter
+          </a>
+          <a href="#" aria-label="linkedin" style="display:inline-flex;align-items:center;gap:4px">
+            <img src="c:\Users\USER\Pictures\téléchargement (1).png" alt="LinkedIn" style="width:18px;height:18px;vertical-align:middle;filter:invert(1);margin-right:2px;">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="bar">
+        <div class="brand">
+          <div class="logo" style="background:transparent;padding:0;">
+            <!-- SVG logo Paris Peace style -->
+            <img src="c:\Users\USER\Downloads\ppf-logo-carre-150x150.webp" alt="Paris Peace Forum Logo" style="width:52px;height:52px;display:block;">
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">Paris Peace Forum</div>
+            <div class="tiny">Reinvent diplomacy</div>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#events">Events</a>
+          <a href="#projects">Projects</a>
+          <a href="#news">News</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="cta">
+          <button class="btn ghost">Subscribe</button>
+          <button class="btn primary">Donate</button>
+          <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile nav -->
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#projects">Projects</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>Reinvent diplomacy in a changing world</h1>
+          <p>We bring together governments, civil society, businesses and international organisations to build coalitions and actionable solutions tackling climate, technology, peace and development.</p>
+          <div class="actions">
+            <a class="btn primary" href="#about">Learn more</a>
+            <a class="btn ghost" href="#projects">Our Projects</a>
+          </div>
+          <div class="tiny">Next event: 29–30 Oct. 2025 — Paris</div>
+        </div>
+
+        <div>
+          <div class="hero-card card" style="background:linear-gradient(180deg,#f3f8ff,#fff 80%);padding:0;">
+            <img src="c:\Users\USER\Pictures\beautiful-rain-forest-ang-ka-nature-trail-doi-inthanon-national-park-thailand-36703721.webp" alt="Paris Peace Forum Hero" style="width:90%;height:auto;border-radius:50%;box-shadow:0 4px 24px rgba(11,99,255,0.10);object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <div class="muted">A platform creating multi-actor responses to global challenges.</div>
+      <div style="margin-top:32px" class="grid cards-3">
+        <article class="card">
+          <h4>Mission & Values</h4>
+          <p>We aim to foster dialogue and practical initiatives to promote peace, sustainable development and cooperation across borders.</p>
+        </article>
+        <article class="card">
+          <h4>Policy Work</h4>
+          <p>Focus areas include climate action, digital governance and inclusive development measures that deliver tangible results.</p>
+        </article>
+        <article class="card">
+          <h4>Governance & Partners</h4>
+          <p>International organisations, foundations and leading civil society partners collaborate to steer initiatives.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" style="background:linear-gradient(180deg,transparent,#ffffff)">
+    <div class="container">
+      <h3 class="section-title">Events</h3>
+      <div class="muted">Convening global actors — annual events and regional meetings.</div>
+      <div style="margin-top:32px" class="grid events-grid">
+        <div class="card event">
+          <div class="date">29–30 Oct 2025</div>
+          <div class="title">Paris Peace Forum 2025</div>
+          <p class="muted">Annual summit bringing actors from across sectors to co-design solutions.</p>
+        </div>
+        <div class="card event">
+          <div class="date">30 Jun – 3 Jul 2025</div>
+          <div class="title">Spring Meeting — Sevilla</div>
+          <p class="muted">Regional gathering on financing for development and governance.</p>
+        </div>
+        <div class="card event">
+          <div class="date">TBA</div>
+          <div class="title">Regional Symposium</div>
+          <p class="muted">Local convenings focused on thematic priorities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h3 class="section-title">Projects</h3>
+      <div class="muted">Selected initiatives that the Forum supports and scales.</div>
+      <div style="margin-top:32px" class="grid cards-3">
+        <article class="card">
+          <h4>Ustawi — Community Empowerment</h4>
+          <p class="muted">Local solutions to economic inclusion across African communities.</p>
+        </article>
+        <article class="card">
+          <h4>AI for Climate</h4>
+          <p class="muted">Using AI to improve climate adaptation and resilient planning.</p>
+        </article>
+        <article class="card">
+          <h4>CyberPeace Builders</h4>
+          <p class="muted">Multi-stakeholder initiative to strengthen digital safety and norms.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" style="background:#fff;border-top:1.5px solid #e6eefc">
+    <div class="container">
+      <h3 class="section-title">Latest news</h3>
+      <div class="news-list" style="margin-top:18px">
+        <div class="news-item">
+          <div class="left">
+            <div class="date">4 Sep 2025</div>
+            <div style="font-weight:700;margin-top:6px">30 Projects Selected for the 2025 Forum</div>
+            <div class="muted" style="margin-top:8px">A new cohort of initiatives selected to scale impact across regions.</div>
+          </div>
+          <a href="#" class="tiny">Read →</a>
+        </div>
+        <div class="news-item">
+          <div class="left">
+            <div class="date">2 Jul 2025</div>
+            <div style="font-weight:700;margin-top:6px">Financing for Development — Forum in Sevilla</div>
+            <div class="muted" style="margin-top:8px">Key announcements on financing mechanisms presented during the Spring Meeting.</div>
+          </div>
+          <a href="#" class="tiny">Read →</a>
+        </div>
+        <div class="news-item">
+          <div class="left">
+            <div class="date">20 Jun 2025</div>
+            <div style="font-weight:700;margin-top:6px">Spring Meeting 2025 — Sevilla</div>
+            <div class="muted" style="margin-top:8px">Highlights and takeaways from the Spring convening.</div>
+          </div>
+          <a href="#" class="tiny">Read →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+        <div style="flex:1;min-width:220px">
+          <h4 style="margin:0 0 8px 0">Want to partner or participate?</h4>
+          <p class="muted" style="margin:0">Contact our partnerships team to learn more about collaboration opportunities.</p>
+        </div>
+        <div style="display:flex;gap:14px">
+          <a class="btn ghost" href="mailto:info@example.org">Contact us</a>
+          <a class="btn primary" href="#events">See events</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h5>
+            <img src="c:\Users\USER\Downloads\ppf-logo-carre-150x150.webp" alt="Paris Peace Forum Logo" style="width:32px;height:32px;vertical-align:middle;margin-right:8px;">
+            Paris Peace Forum
+          </h5>
+          <p class="muted">Reinvent diplomacy in a changing world.</p>
+        </div>
+        <div>
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Newsletter</h5>
+          <p class="muted" style="margin:6px 0 8px 0">Subscribe for updates and event news.</p>
+          <div class="newsletter">
+            <input aria-label="Email" placeholder="Your email" type="email" />
+            <button class="btn primary">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1.5px solid rgba(255,255,255,0.10);margin-top:28px;padding-top:16px;text-align:center;color:#cfe1ff;font-size:14px">
+        © <span id="yr"></span> Paris Peace Forum
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    mobileToggle && mobileToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+
+    // Current year in footer
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
